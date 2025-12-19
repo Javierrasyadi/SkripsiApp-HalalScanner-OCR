@@ -103,7 +103,5 @@ This application determines the Halal status of a product based **SOLELY** on th
 
 ## 📞 Contact
 
-**[Javier Rasyadi]** * Email: [javierrasyadiii@gmail.com]
-* LinkedIn: [Your LinkedIn Profile URL]
+**Javier Rasyadi** * Email: javierrasyadiii@gmail.com
 
-Project Link: [INSERT YOUR GITHUB REPO LINK HERE]
