@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp" android:layout_marginStart="16dp" android:layout_marginEnd="16dp"
+    android:backgroundTint="@android:color/white" android:clickable="true"
+    android:focusable="true"
+    app:cardCornerRadius="12dp" app:cardElevation="2dp" app:strokeColor="@color/green" app:strokeWidth="2dp" android:foreground="?attr/selectableItemBackground"> <LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:padding="16dp"
+    android:gravity="center_vertical">
+
+    <ImageView
+        android:id="@+id/iv_history_image"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:scaleType="centerCrop"
+        android:layout_marginEnd="16dp"
+        android:src="@drawable/ic_image_placeholder" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tv_history_ocr_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:textSize="16sp"
+            android:textColor="@android:color/black"
+            android:fontFamily="@font/opensans_semibold"
+            tools:text="Detected ingredients: Flour, Sugar, Salt, Water, Yeast..." />
+
+<!--        <TextView-->
+<!--            android:id="@+id/tv_history_status"-->
+<!--            android:layout_width="wrap_content"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:layout_marginTop="4dp" android:textSize="14sp"-->
+<!--            android:textStyle="bold"-->
+<!--            tools:text="Status: HALAL (ID)"-->
+<!--            android:textColor="@android:color/holo_green_dark"-->
+<!--            android:fontFamily="@font/opensans_semibold" />-->
+
+        <TextView
+            android:id="@+id/tv_history_timestamp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textSize="12sp"
+            android:fontFamily="@font/opensans_regular" android:textColor="@android:color/darker_gray"
+            tools:text="25 May 2024, 10:30" />
+
+    </LinearLayout>
+
+    <ImageView
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:src="@drawable/ic_arrow_right"
+        android:contentDescription="@string/detail"
+        android:layout_marginStart="16dp" />
+
+</LinearLayout>
+</com.google.android.material.card.MaterialCardView>

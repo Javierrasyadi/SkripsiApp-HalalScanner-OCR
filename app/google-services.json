@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "670587750412",
+    "project_id": "halalocr-skripsi",
+    "storage_bucket": "halalocr-skripsi.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:670587750412:android:958cbe45287236c21b0629",
+        "android_client_info": {
+          "package_name": "com.example.skripsiapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBMzSs-OnmanWA6hNnzJRpG6ZCTiT1X8t4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

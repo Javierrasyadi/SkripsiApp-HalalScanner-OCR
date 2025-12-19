@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="16dp">
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="8dp"
+        app:cardBackgroundColor="@android:color/white"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp"
+            android:gravity="center_horizontal">
+
+            <ImageView
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:src="@drawable/ic_warning"
+                app:tint="#FFA000"
+                android:layout_marginBottom="16dp"
+                android:contentDescription="@string/warning_icon" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/important_disclaimer"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="@color/black"
+                android:fontFamily="@font/montserrat_bold"
+                android:textAlignment="center"
+                android:layout_marginBottom="12dp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/this_application_determines_the_halal_status_of_a_product_based_solely_on_the_ingredient_list_printed_on_the_packaging_n_nwe_do_not_verify_external_factors_such_as_n_slaughtering_methods_dhabiha_n_manufacturing_cross_contamination_n_logistics_storage_processes_n_nplease_use_this_information_as_a_preliminary_check_and_exercise_your_own_discretion"
+                android:textSize="14sp"
+                android:textColor="@color/black"
+                android:fontFamily="@font/opensans_regular"
+                android:textAlignment="center"
+                android:lineSpacingExtra="4dp"
+                android:layout_marginBottom="24dp"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_understand"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:text="@string/i_understand"
+                android:textAllCaps="false"
+                android:textSize="16sp"
+                android:fontFamily="@font/opensans_bold"
+                android:backgroundTint="@color/green"
+                app:cornerRadius="25dp"/>
+
+        </LinearLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,554 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ResultActivity"
+    android:background="@android:color/white">
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/card_result_title"
+        android:layout_width="match_parent"
+        android:layout_height="100dp"
+        android:layout_gravity="top"
+        app:cardElevation="6dp"
+        app:cardBackgroundColor="@color/green"
+        app:shapeAppearanceOverlay="@style/ShapeAppearance.App.RoundedCorners">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp">
+
+            <ImageButton
+                android:id="@+id/backButton"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@drawable/ic_left_arrow"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/back"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent" />
+
+            <TextView
+                android:id="@+id/resultTextView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/result"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/montserrat_bold"
+                android:textColor="@android:color/white"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+
+    <ScrollView
+        android:id="@+id/scrollViewContent"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="100dp"
+        android:fillViewport="true"
+        android:scrollbarStyle="outsideOverlay"
+        android:scrollbarThumbVertical="@color/green"
+        android:scrollbars="vertical"
+        android:fadeScrollbars="false">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="20dp">
+
+
+<!--            <ImageButton-->
+<!--                android:id="@+id/buttonReportOptional"-->
+<!--                android:layout_width="48dp"-->
+<!--                android:layout_height="48dp"-->
+<!--                android:layout_marginTop="8dp"-->
+<!--                android:layout_marginEnd="4dp"-->
+<!--                android:background="?attr/selectableItemBackgroundBorderless"-->
+<!--                android:src="@drawable/ic_report_optional"-->
+<!--                app:layout_constraintEnd_toEndOf="parent"-->
+<!--                app:layout_constraintTop_toTopOf="parent"-->
+<!--                app:tint="@color/green" />-->
+
+            <com.google.android.material.button.MaterialButtonToggleGroup
+        android:id="@+id/toggleButtonGroup"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        app:singleSelection="true"
+        app:selectionRequired="true"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <com.google.android.material.button.MaterialButton
+            style="@style/SegmentedButtonStyle"
+            android:id="@+id/buttonIndonesia"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/opensans_bold"
+            android:text="@string/hanafi" />
+
+        <com.google.android.material.button.MaterialButton
+            style="@style/SegmentedButtonStyle"
+            android:id="@+id/buttonJepang"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/opensans_bold"
+            android:text="@string/syafii" />
+
+    </com.google.android.material.button.MaterialButtonToggleGroup>
+
+            <TextView
+                android:id="@+id/tv_reason_for_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/reason_for_status"
+                android:textSize="18sp"
+                android:fontFamily="@font/montserrat_semibold"
+                android:textStyle="bold"
+                android:textColor="@color/green"
+                android:layout_marginTop="24dp"
+                android:layout_marginStart="4dp"
+                app:layout_constraintTop_toBottomOf="@id/statusCard"
+                app:layout_constraintStart_toStartOf="parent" />
+            <View
+                android:id="@+id/divider_reason_status"
+                android:layout_width="0dp"
+                android:layout_height="2dp"
+                android:background="@color/green"
+                android:layout_marginTop="2dp"
+                app:layout_constraintTop_toBottomOf="@id/tv_reason_for_status"
+                app:layout_constraintStart_toStartOf="@id/tv_reason_for_status"
+                app:layout_constraintEnd_toEndOf="@id/tv_reason_for_status" />
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/SegmentedButtonStyle"
+                android:id="@+id/reasonsCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:visibility="gone"
+                app:cardCornerRadius="12dp"
+                android:backgroundTint="@color/green2nd"
+                app:cardElevation="2dp"
+                app:layout_constraintTop_toBottomOf="@id/divider_reason_status"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:id="@+id/tv_reasons_content"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textSize="16sp"
+                        android:textColor="@android:color/black"
+                        android:fontFamily="@font/opensans_regular"
+                        android:lineSpacingExtra="4dp"
+                        tools:text="Due to:\n- Pork (Derived from swine, explicitly forbidden in Quran)\n- Lard (Derived from swine)" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                android:id="@+id/tv_subtitle_breakdown"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/ingredient_breakdown"
+                android:textSize="18sp"
+                android:fontFamily="@font/montserrat_semibold"
+                android:textStyle="bold"
+                android:textColor="@color/green"
+                android:layout_marginTop="24dp"
+                android:layout_marginStart="4dp"
+                app:layout_constraintTop_toBottomOf="@id/reasonsCard"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <View
+                android:id="@+id/divider_breakdown"
+                android:layout_width="0dp"
+                android:layout_height="2dp"
+                android:background="@color/green"
+                android:layout_marginTop="2dp"
+                app:layout_constraintTop_toBottomOf="@id/tv_subtitle_breakdown"
+                app:layout_constraintStart_toStartOf="@id/tv_subtitle_breakdown"
+                app:layout_constraintEnd_toEndOf="@id/tv_subtitle_breakdown" />
+
+            <LinearLayout
+                android:id="@+id/colorLegendLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="16dp"
+                app:layout_constraintTop_toBottomOf="@id/divider_breakdown"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:weightSum="2"
+                    android:paddingBottom="4dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Halal Ingredient"
+                        android:textColor="@color/black"
+                        android:drawableStart="@drawable/bg_green_halal"
+                        android:drawablePadding="8dp"
+                        android:gravity="center_vertical"
+                        android:textSize="14sp"
+                        android:layout_gravity="start"/>
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Haram Ingredient"
+                        android:textColor="@color/black"
+                        android:drawableStart="@drawable/bg_red_haram"
+                        android:drawablePadding="8dp"
+                        android:gravity="center_vertical"
+                        android:textSize="14sp"
+                        android:layout_gravity="start"/>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:weightSum="2"
+                    android:paddingTop="4dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/syubhat_ingredient"
+                        android:textColor="@color/black"
+                        android:drawableStart="@drawable/bg_orange_syubhat"
+                        android:drawablePadding="8dp"
+                        android:gravity="center_vertical"
+                        android:textSize="14sp"
+                        android:layout_gravity="start"/>
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Unavailable Data"
+                        android:textColor="@color/black"
+                        android:drawableStart="@drawable/bg_grey_unavailable"
+                        android:drawablePadding="8dp"
+                        android:gravity="center_vertical"
+                        android:textSize="14sp"
+                        android:layout_gravity="start"/>
+
+                </LinearLayout>
+            </LinearLayout>
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/SegmentedButtonStyle"
+                android:id="@+id/ingredientCauseCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:visibility="gone"
+                android:backgroundTint="@color/green2nd"
+                app:cardCornerRadius="12dp"
+                app:layout_constraintTop_toBottomOf="@id/colorLegendLayout"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
+
+                <com.google.android.flexbox.FlexboxLayout
+                    android:id="@+id/ingredientCauseLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="16dp"
+                    app:flexWrap="wrap"
+                    app:justifyContent="flex_start"
+                    app:alignItems="flex_start"
+                    app:showDividerHorizontal="none"
+                    app:showDividerVertical="none"/>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                android:id="@+id/tv_subtitle_undefined"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/undefined_ingredients"
+                android:textSize="18sp"
+                android:fontFamily="@font/montserrat_semibold"
+                android:textStyle="bold"
+                android:textColor="@color/green"
+                android:layout_marginTop="24dp"
+                android:layout_marginStart="4dp"
+                android:visibility="gone"
+                app:layout_constraintTop_toBottomOf="@id/ingredientCauseCard"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <View
+                android:id="@+id/divider_undefined"
+                android:layout_width="0dp"
+                android:layout_height="2dp"
+                android:background="@color/green"
+                android:layout_marginTop="2dp"
+                android:visibility="gone"
+                app:layout_constraintTop_toBottomOf="@id/tv_subtitle_undefined"
+                app:layout_constraintStart_toStartOf="@id/tv_subtitle_undefined"
+                app:layout_constraintEnd_toEndOf="@id/tv_subtitle_undefined" />
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/SegmentedButtonStyle"
+                android:id="@+id/undefinedIngredientsCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:visibility="gone"
+                android:backgroundTint="@color/green2nd"
+                app:cardCornerRadius="12dp"
+                app:layout_constraintTop_toBottomOf="@id/divider_undefined"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
+
+                <com.google.android.flexbox.FlexboxLayout
+                    android:id="@+id/undefinedIngredientsLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="16dp"
+                    app:flexWrap="wrap"
+                    app:justifyContent="flex_start"
+                    app:alignItems="flex_start"
+                    app:showDividerHorizontal="none"
+                    app:showDividerVertical="none"/>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                android:id="@+id/tv_subtitle_image"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/original_scan_image"
+                android:textSize="18sp"
+                android:fontFamily="@font/montserrat_semibold"
+                android:textStyle="bold"
+                android:textColor="@color/green"
+                android:layout_marginTop="24dp"
+                android:layout_marginStart="4dp"
+                app:layout_constraintTop_toBottomOf="@id/reportButton"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <View
+                android:id="@+id/divider_image"
+                android:layout_width="0dp"
+                android:layout_height="2dp"
+                android:background="@color/green"
+                android:layout_marginTop="2dp"
+                app:layout_constraintTop_toBottomOf="@id/tv_subtitle_image"
+                app:layout_constraintStart_toStartOf="@id/tv_subtitle_image"
+                app:layout_constraintEnd_toEndOf="@id/tv_subtitle_image" />
+
+            <ImageView
+                android:id="@+id/resultImageView"
+                android:layout_width="match_parent"
+                android:layout_height="250dp"
+                android:layout_marginTop="16dp"
+                app:layout_constraintTop_toBottomOf="@+id/divider_image"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <TextView
+                android:id="@+id/tv_subtitle_ocr"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/raw_text_recognition"
+                android:textSize="18sp"
+                android:fontFamily="@font/montserrat_semibold"
+                android:textStyle="bold"
+                android:textColor="@color/green"
+                android:layout_marginTop="24dp"
+                android:layout_marginStart="4dp"
+                app:layout_constraintTop_toBottomOf="@id/resultImageView"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <View
+                android:id="@+id/divider_ocr"
+                android:layout_width="0dp"
+                android:layout_height="2dp"
+                android:background="@color/green"
+                android:layout_marginTop="2dp"
+                app:layout_constraintTop_toBottomOf="@id/tv_subtitle_ocr"
+                app:layout_constraintStart_toStartOf="@id/tv_subtitle_ocr"
+                app:layout_constraintEnd_toEndOf="@id/tv_subtitle_ocr" />
+
+    <com.google.android.material.card.MaterialCardView
+        style="@style/SegmentedButtonStyle"
+        android:id="@+id/ocrCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:backgroundTint="@color/green2nd"
+        app:cardCornerRadius="8dp"
+        app:layout_constraintTop_toBottomOf="@id/divider_ocr"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <ScrollView
+                android:id="@+id/ocrScrollView"
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                android:visibility="visible"
+                android:overScrollMode="ifContentScrolls"
+                android:fillViewport="true">
+
+                <TextView
+                    android:id="@+id/ingredientsTVRecognition"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textSize="16sp"
+                    android:textColor="@android:color/black"
+                    android:fontFamily="@font/opensans_semibold"
+                    tools:text="Hasil OCR akan tampil di sini..."
+                    android:lineSpacingExtra="4dp" />
+            </ScrollView>
+
+            <TextView
+                android:id="@+id/toggleExpandText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/see_more"
+                android:fontFamily="@font/opensans_semibold"
+                android:textColor="@color/green"
+                android:textStyle="bold"
+                android:layout_marginTop="8dp"
+                android:layout_gravity="end"
+                android:clickable="true"
+                android:focusable="true" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/statusCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="24dp"
+            android:visibility="gone"
+            app:cardCornerRadius="12dp"
+            app:layout_constraintTop_toBottomOf="@id/toggleButtonGroup"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="16dp"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:id="@+id/statusIcon"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/ic_unavailable"
+                    android:layout_marginEnd="12dp" />
+
+                <TextView
+                    android:id="@+id/statusText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/this_product_is_unavailable"
+                    android:fontFamily="@font/opensans_bold"
+                    android:textColor="@android:color/white"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+    <Button
+        style="@style/SegmentedButtonStyle"
+        android:id="@+id/reportButton"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/report_undefined"
+        android:fontFamily="@font/opensans_semibold"
+        android:backgroundTint="@color/green"
+        android:textColor="@color/white"
+        android:visibility="gone"
+        app:icon="@drawable/ic_warning"
+        app:iconTint="#ffae00"
+        app:layout_constraintTop_toBottomOf="@id/undefinedIngredientsCard"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <ProgressBar
+        style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+        android:id="@+id/progressBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:indeterminate="true"
+        android:visibility="gone"
+        android:theme="@style/ProgressBarColorGreen"
+        app:layout_constraintBottom_toTopOf="@id/toggleButtonGroup"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+        <Button
+            style="@style/SegmentedButtonStyle"
+            android:id="@+id/buttonGoHome"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:backgroundTint="@color/green"
+            android:text="@string/back_to_home"
+            android:fontFamily="@font/opensans_semibold"
+            android:textColor="@color/green2nd"
+            android:drawableEnd="@drawable/ic_arrow_right"
+            android:drawableTint="@color/green2nd"
+            android:strokeColor="@color/green"
+            app:iconGravity="textStart"
+            app:layout_constraintTop_toBottomOf="@id/ocrCard"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/buttonReportOptional"
+        android:layout_width="35dp"
+        android:layout_height="35dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="130dp"
+        android:layout_marginEnd="24dp"
+        android:src="@drawable/ic_report_optional"
+        android:contentDescription="@string/report_rate_feedback"
+        app:fabCustomSize="35dp"
+        android:alpha="0.55"
+        app:tint="@android:color/white"
+        app:backgroundTint="@color/green"
+        app:maxImageSize="24dp"
+        app:elevation="6dp" />
+</FrameLayout>

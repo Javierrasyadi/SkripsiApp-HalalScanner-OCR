@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="120dp"
+    android:layout_marginBottom="8dp"
+    app:cardCornerRadius="8dp"
+    app:cardElevation="1dp"
+    android:backgroundTint="@color/grey_light">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="12dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="4dp"> <ImageView
+            android:id="@+id/iv_country_icon"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_marginEnd="12dp"
+            android:src="@drawable/ic_report_optional"
+            android:contentDescription="@string/country_flag_icon" />
+
+            <TextView
+                android:id="@+id/tv_country_name"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                tools:text="Hanafi"
+                android:textSize="16sp"
+                android:textColor="@android:color/black"
+                android:fontFamily="@font/opensans_semibold" />
+
+            <ImageView
+                android:id="@+id/iv_status_icon_item"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginEnd="8dp"
+                tools:src="@drawable/ic_halal"
+                android:contentDescription="@string/status_icon" />
+
+            <TextView
+                android:id="@+id/tv_status_text_item"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                tools:text="Halal"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/montserrat_bold"
+                android:textColor="@android:color/black" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_reason_text_item"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" android:textSize="14sp"
+            android:fontFamily="@font/opensans_regular"
+            android:textColor="@android:color/darker_gray"
+            android:visibility="gone" tools:text="Reason: Derived from swine, explicitly forbidden in Quran (2:173)" />
+
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
