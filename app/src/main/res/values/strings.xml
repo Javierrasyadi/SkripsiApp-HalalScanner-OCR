@@ -17,7 +17,7 @@
     <string name="profile">Profile</string>
     <string name="halal_scan">Halal Scan</string>
     <string name="search_in_database">Search in database</string>
-    <string name="caution">Caution: Please search for a single ingredient using lowercase, without commas, dots, or special characters. For example: \'pork\', \'water\', \'coconut oil\', \'e213\'.</string>
+    <string name="caution">Tip: You can search for multiple ingredients by separating them with commas. Example: \"pork, gelatin, e471\".</string>
     <string name="search_results">Search Results:</string>
     <string name="riwayat_scan">Riwayat Scan</string>
     <string name="back">Back</string>
